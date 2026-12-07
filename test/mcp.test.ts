@@ -126,16 +126,21 @@ describe("guarded KV", () => {
 });
 
 describe("redirect allowlist", () => {
-  it("allows loopback addresses and claude.ai's callback", () => {
+  it("allows loopback addresses", () => {
     expect(redirectAllowed("http://localhost:33418/callback", "")).toBe(true);
     expect(redirectAllowed("http://127.0.0.1:1455/auth/callback", "")).toBe(true);
     expect(redirectAllowed("http://[::1]:8080/cb", "")).toBe(true);
-    expect(redirectAllowed("https://claude.ai/api/mcp/auth_callback", "")).toBe(true);
+  });
+
+  it("refuses claude.ai's callback unless the deployer adds it", () => {
+    const claude = "https://claude.ai/api/mcp/auth_callback";
+    expect(redirectAllowed(claude, "")).toBe(false);
+    expect(redirectAllowed(claude, claude)).toBe(true);
   });
 
   it("refuses anything else unless the deployer adds it", () => {
     expect(redirectAllowed("https://evil.example/callback", "")).toBe(false);
-    expect(redirectAllowed("https://claude.ai/other", "")).toBe(false);
+    expect(redirectAllowed("https://claude.ai/other", "https://claude.ai/api/mcp/auth_callback")).toBe(false);
     expect(redirectAllowed("http://localhost.evil.example/cb", "")).toBe(false);
     expect(redirectAllowed("https://app.example/cb", "https://other.example/cb, https://app.example/cb")).toBe(true);
   });

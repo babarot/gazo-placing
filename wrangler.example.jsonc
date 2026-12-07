@@ -59,8 +59,8 @@
     // application of its own, whose Application Audience (AUD) tag is ACCESS_MCP_AUD.
     "MCP_HOST": "",
     "ACCESS_MCP_AUD": "",
-    // Redirect URIs MCP clients may use besides loopback addresses and claude.ai's callback,
-    // comma separated, each matched exactly.
+    // Redirect URIs MCP clients may use besides loopback addresses, comma separated, each matched
+    // exactly. claude.ai needs https://claude.ai/api/mcp/auth_callback here (see docs/adr/002).
     "MCP_REDIRECT_ALLOWLIST": ""
   },
   "observability": {

@@ -1,7 +1,6 @@
-// Where authorization codes may be sent (docs/adr/001). A client metadata document is published by
-// whoever controls its domain and can name any redirect URI, so the server keeps its own list.
-
-const claudeCallback = "https://claude.ai/api/mcp/auth_callback";
+// Where authorization codes may be sent (docs/adr/001, docs/adr/002). A client metadata document is
+// published by whoever controls its domain and can name any redirect URI, so the server keeps its own
+// list: loopback addresses, and only what the deployer adds.
 
 function isLoopback(url: URL): boolean {
   const host = url.hostname;
@@ -16,6 +15,9 @@ export function redirectAllowed(redirectUri: string, extra = ""): boolean {
   const url = new URL(redirectUri);
   if (url.username || url.password || url.hash) return false;
   if (isLoopback(url)) return true;
-  const allowed = [claudeCallback, ...extra.split(",").map((s) => s.trim()).filter(Boolean)];
-  return allowed.includes(redirectUri);
+  return extra
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .includes(redirectUri);
 }

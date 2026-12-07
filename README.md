@@ -85,7 +85,7 @@ Optionally, the same Worker serves a remote MCP server on a host of its own, so 
    | `ACCESS_MCP_AUD` | the AUD tag from step 2 (a secret in CI) |
    | `MCP_REDIRECT_ALLOWLIST` | optional: more redirect URIs clients may use, comma separated |
 
-   Without `MCP_HOST` nothing of this is deployed. Clients may be sent the authorization code only on loopback addresses and claude.ai's callback, unless you add others to `MCP_REDIRECT_ALLOWLIST`.
+   Without `MCP_HOST` nothing of this is deployed. Clients may be sent the authorization code only on loopback addresses, which is enough for Claude Code and Codex, unless you add others to `MCP_REDIRECT_ALLOWLIST`. To connect from claude.ai, add `https://claude.ai/api/mcp/auth_callback`; read [ADR-002](docs/adr/002-claude-ai-callback-is-allowed-only-when-the-deployer-adds-it.md) first.
 
 ### Connecting a client
 
@@ -96,7 +96,7 @@ $ claude mcp add --transport http -s user my-images https://mcp.example.com/mcp
 $ codex mcp add my-images --url https://mcp.example.com/mcp && codex mcp login my-images
 ```
 
-In claude.ai, add it as a custom connector. On the first connection the browser goes through Access, then a consent page that names the client and where access will be sent. Deny it if you did not just start connecting that client yourself.
+In claude.ai, once its callback is in `MCP_REDIRECT_ALLOWLIST`, add it as a custom connector. On the first connection the browser goes through Access, then a consent page that names the client and where access will be sent. Deny it if you did not just start connecting that client yourself.
 
 Clients must support Client ID Metadata Documents; there is no dynamic client registration.
 

@@ -9,5 +9,5 @@ it("answers the health check", async () => {
 
 it("tells the admin UI the app name and public base URL", async () => {
   const res = await request("/api/config");
-  expect(await res.json()).toEqual({ appName: "r2-image-hosting", publicBaseUrl: "https://media.example" });
+  expect(await res.json()).toEqual({ appName: "gazo-placing", publicBaseUrl: "https://media.example" });
 });

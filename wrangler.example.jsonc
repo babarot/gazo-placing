@@ -2,7 +2,7 @@
 // deployment. wrangler.jsonc is not committed, since every deployment has its own.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "r2-image-hosting",
+  "name": "gazo-placing",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-11-25",
   // Keeps the MCP server's fetches of client metadata documents off private addresses.
@@ -21,7 +21,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "r2-image-hosting-db",
+      "database_name": "gazo-placing-db",
       // The id that `wrangler d1 create` prints. Local development and tests do not need it.
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
@@ -30,7 +30,7 @@
   "r2_buckets": [
     {
       "binding": "BUCKET",
-      "bucket_name": "r2-image-hosting-assets"
+      "bucket_name": "gazo-placing-assets"
     }
   ],
   // Holds the MCP server's OAuth state. Needed only with MCP_HOST; scripts/render-config.mjs
@@ -43,7 +43,7 @@
   ],
   "vars": {
     // Shown in the admin UI
-    "APP_NAME": "r2-image-hosting",
+    "APP_NAME": "gazo-placing",
     // The R2 custom domain the public URLs are built on, without a trailing slash
     "PUBLIC_BASE_URL": "https://media.example",
     // The Cloudflare Access team domain (<team>.cloudflareaccess.com) and the Application

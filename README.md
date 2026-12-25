@@ -1,4 +1,4 @@
-# r2-image-hosting
+# gazo-placing
 
 Host images for READMEs, blog posts and technical articles on your own Cloudflare account.
 

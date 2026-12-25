@@ -7,7 +7,7 @@ Partly replaced by ADR-002
 
 ## Context
 
-People who deploy r2-image-hosting want to ask an AI client (Claude Code, Codex, claude.ai) to upload an image and put the returned URL in what they are writing, without leaving the conversation. The AI needs to know where the service is and how to upload, and it needs a credential.
+People who deploy gazo-placing want to ask an AI client (Claude Code, Codex, claude.ai) to upload an image and put the returned URL in what they are writing, without leaving the conversation. The AI needs to know where the service is and how to upload, and it needs a credential.
 
 The forces at the time:
 
